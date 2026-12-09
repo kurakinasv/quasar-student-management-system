@@ -12,6 +12,18 @@
 
     <q-drawer v-model="leftDrawerOpen" show-if-above bordered>
       <q-list>
+        <q-item clickable to="/contacts">
+          <q-item-section avatar>
+            <q-icon name="contacts" />
+          </q-item-section>
+
+          <q-item-section>
+            <q-item-label>Контакты</q-item-label>
+          </q-item-section>
+        </q-item>
+
+        <q-separator />
+
         <q-item-label header> Essential Links </q-item-label>
 
         <EssentialLink v-for="link in linksList" :key="link.label" v-bind="link" />
