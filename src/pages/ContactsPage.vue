@@ -30,9 +30,12 @@
         </q-item-section>
       </q-item>
     </q-list>
+
+    <SignupForm class="q-mt-lg" />
   </q-page>
 </template>
 
 <script setup lang="ts">
 import ProfileCard from '@/components/ProfileCard.vue';
+import SignupForm from '@/components/SignupForm.vue';
 </script>
