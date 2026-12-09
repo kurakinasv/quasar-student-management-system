@@ -1,5 +1,12 @@
 <template>
   <q-page padding>
+    <ProfileCard
+      class="q-mb-md"
+      name="Светлана Куракина"
+      specialty="Frontend-разработчик"
+      :skills="['Vue', 'TypeScript', 'Quasar']"
+    />
+
     <q-list bordered separator>
       <q-item clickable tag="a" href="mailto:info@example.com">
         <q-item-section avatar>
@@ -27,5 +34,5 @@
 </template>
 
 <script setup lang="ts">
-//
+import ProfileCard from '@/components/ProfileCard.vue';
 </script>
