@@ -1,5 +1,5 @@
 <template>
-  <q-page padding>
+  <q-page padding class="q-pb-xl">
     <ProfileCard
       class="q-mb-md"
       name="Светлана Куракина"
@@ -32,10 +32,13 @@
     </q-list>
 
     <SignupForm class="q-mt-lg" />
+
+    <CourseGrid class="q-mt-lg" />
   </q-page>
 </template>
 
 <script setup lang="ts">
 import ProfileCard from '@/components/ProfileCard.vue';
 import SignupForm from '@/components/SignupForm.vue';
+import CourseGrid from '@/components/CourseGrid.vue';
 </script>
