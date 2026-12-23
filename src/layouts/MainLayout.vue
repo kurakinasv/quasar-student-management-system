@@ -12,7 +12,7 @@
 
     <q-drawer v-model="leftDrawerOpen" show-if-above bordered>
       <q-list>
-        <q-item clickable to="/" exact>
+        <q-item clickable to="/students">
           <q-item-section avatar>
             <q-icon name="school" />
           </q-item-section>

@@ -51,6 +51,14 @@
         <q-td :props="cell">
           <q-btn
             flat
+            dense
+            color="primary"
+            label="Подробнее"
+            no-caps
+            :to="`/students/${cell.row.id}`"
+          />
+          <q-btn
+            flat
             round
             dense
             color="primary"
@@ -88,20 +96,13 @@
 import { computed, ref } from 'vue';
 import { date, useQuasar, type QTableColumn } from 'quasar';
 import StudentDialog from '@/components/StudentDialog.vue';
-import { useLocalStorage } from '@/composables/useLocalStorage';
+import { useStudents } from '@/composables/useStudents';
 import { PASS_GRADE } from '@/constants';
 import type { Student, StudentFormData } from '@/types/student';
 
 const $q = useQuasar();
 
-const students = useLocalStorage<Student[]>('students', [
-  { id: 1, name: 'Ali', group: 'ФР-101', grade: 80, addedAt: '2026-09-01' },
-  { id: 2, name: 'Sara', group: 'ФР-102', grade: 90, addedAt: '2026-09-03' },
-  { id: 3, name: 'Omar', group: 'БЭ-201', grade: 55, addedAt: '2026-09-15' },
-  { id: 4, name: 'Анна', group: 'ФР-101', grade: 95, addedAt: '2026-10-07' },
-  { id: 5, name: 'Иван', group: 'БЭ-201', grade: 74, addedAt: '2026-10-21' },
-  { id: 6, name: 'Мария', group: 'АН-101', grade: 48, addedAt: '2026-11-12' },
-]);
+const students = useStudents();
 
 const columns: QTableColumn<Student>[] = [
   { name: 'name', label: 'Имя', field: 'name', align: 'left', sortable: true },
