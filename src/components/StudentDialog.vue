@@ -26,11 +26,11 @@
             v-model.number="grade"
             label="Оценка"
             type="number"
+            step="any"
             outlined
             lazy-rules
             :rules="[
-              (val) =>
-                (Number.isInteger(val) && val >= 0 && val <= 100) || 'Целое число от 0 до 100',
+              (val) => (typeof val === 'number' && val >= 0 && val <= 100) || 'Число от 0 до 100',
             ]"
           />
         </q-card-section>

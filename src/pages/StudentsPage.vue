@@ -54,6 +54,15 @@
             round
             dense
             color="primary"
+            icon="grade"
+            aria-label="Изменить оценку"
+            @click="openGradePrompt(cell.row)"
+          />
+          <q-btn
+            flat
+            round
+            dense
+            color="primary"
             icon="edit"
             aria-label="Редактировать"
             @click="openEdit(cell.row)"
@@ -150,6 +159,26 @@ function onSave(data: StudentFormData) {
   const addedAt = date.formatDate(Date.now(), 'YYYY-MM-DD');
   students.value.push({ id: nextId, ...data, addedAt });
   $q.notify({ type: 'positive', message: `Студент ${data.name} добавлен` });
+}
+
+function openGradePrompt(student: Student) {
+  $q.dialog({
+    title: 'Новая оценка',
+    message: `${student.name}, оценка от 0 до 100`,
+    prompt: { model: String(student.grade), type: 'number' },
+    cancel: 'Отмена',
+    ok: 'Сохранить',
+  }).onOk((value: string) => {
+    const grade = Number(value);
+    // Пустую строку проверяем отдельно: Number('') === 0
+    if (!value || !(grade >= 0 && grade <= 100)) {
+      $q.notify({ type: 'negative', message: 'Введите число от 0 до 100' });
+      return;
+    }
+
+    student.grade = grade;
+    $q.notify({ type: 'positive', message: 'Оценка обновлена' });
+  });
 }
 
 function confirmDelete(student: Student) {
