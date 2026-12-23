@@ -42,6 +42,16 @@
           </q-item-section>
         </q-item>
 
+        <q-item clickable to="/about">
+          <q-item-section avatar>
+            <q-icon name="info" />
+          </q-item-section>
+
+          <q-item-section>
+            <q-item-label>О проекте</q-item-label>
+          </q-item-section>
+        </q-item>
+
         <q-separator />
 
         <q-item-label header> Essential Links </q-item-label>
