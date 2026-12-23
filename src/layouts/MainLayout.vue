@@ -12,13 +12,23 @@
 
     <q-drawer v-model="leftDrawerOpen" show-if-above bordered>
       <q-list>
-        <q-item clickable to="/">
+        <q-item clickable to="/" exact>
           <q-item-section avatar>
             <q-icon name="school" />
           </q-item-section>
 
           <q-item-section>
             <q-item-label>Студенты</q-item-label>
+          </q-item-section>
+        </q-item>
+
+        <q-item clickable to="/books">
+          <q-item-section avatar>
+            <q-icon name="menu_book" />
+          </q-item-section>
+
+          <q-item-section>
+            <q-item-label>Каталог книг</q-item-label>
           </q-item-section>
         </q-item>
 
