@@ -10,13 +10,12 @@
       v-model:pagination="pagination"
       v-model:selected="selected"
       title="Список студентов"
-      :rows="students"
+      :rows="filteredStudents"
       :columns="columns"
       row-key="id"
-      :filter="filter"
       :rows-per-page-options="[5, 10, 20]"
       selection="multiple"
-      no-data-label="Студентов нет"
+      :no-data-label="search ? 'Ничего не найдено' : 'Студентов нет'"
       flat
       bordered
     >
@@ -30,7 +29,7 @@
           :label="`Удалить (${selected.length})`"
           @click="confirmDeleteSelected"
         />
-        <q-input v-model="filter" class="q-mr-sm" dense outlined debounce="300" placeholder="Поиск">
+        <q-input v-model="search" class="q-mr-sm" dense outlined placeholder="Поиск по имени">
           <template #append>
             <q-icon name="search" />
           </template>
@@ -93,7 +92,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { date, useQuasar, type QTableColumn } from 'quasar';
 import StudentDialog from '@/components/StudentDialog.vue';
 import { useStudents } from '@/composables/useStudents';
@@ -125,9 +124,18 @@ const columns: QTableColumn<Student>[] = [
   { name: 'actions', label: 'Действия', field: () => '', align: 'right' },
 ];
 
-const filter = ref('');
+const search = ref('');
 const selected = ref<Student[]>([]);
 const pagination = ref({ sortBy: 'grade', descending: true, page: 1, rowsPerPage: 5 });
+
+const filteredStudents = computed(() => {
+  const query = search.value.trim().toLowerCase();
+  return students.value.filter((student) => student.name.toLowerCase().includes(query));
+});
+
+watch(search, () => {
+  pagination.value.page = 1;
+});
 
 const average = computed(() => {
   if (!students.value.length) return 0;
