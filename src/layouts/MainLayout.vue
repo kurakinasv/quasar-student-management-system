@@ -12,6 +12,16 @@
 
     <q-drawer v-model="leftDrawerOpen" show-if-above bordered>
       <q-list>
+        <q-item clickable to="/">
+          <q-item-section avatar>
+            <q-icon name="school" />
+          </q-item-section>
+
+          <q-item-section>
+            <q-item-label>Студенты</q-item-label>
+          </q-item-section>
+        </q-item>
+
         <q-item clickable to="/contacts">
           <q-item-section avatar>
             <q-icon name="contacts" />
