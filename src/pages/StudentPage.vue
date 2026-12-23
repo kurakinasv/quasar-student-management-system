@@ -25,6 +25,29 @@
           />
         </div>
       </q-card-section>
+
+      <q-separator />
+
+      <q-card-actions align="between">
+        <q-btn
+          flat
+          color="primary"
+          icon="chevron_left"
+          label="Предыдущий"
+          no-caps
+          :disable="!previous"
+          @click="openStudent(previous)"
+        />
+        <q-btn
+          flat
+          color="primary"
+          icon-right="chevron_right"
+          label="Следующий"
+          no-caps
+          :disable="!next"
+          @click="openStudent(next)"
+        />
+      </q-card-actions>
     </q-card>
 
     <q-banner v-else class="bg-negative text-white" rounded role="alert">
@@ -41,6 +64,7 @@ import { computed } from 'vue';
 import { useRouter } from 'vue-router';
 import { useStudents } from '@/composables/useStudents';
 import { PASS_GRADE } from '@/constants';
+import type { Student } from '@/types/student';
 
 const props = defineProps<{
   id: string;
@@ -49,8 +73,17 @@ const props = defineProps<{
 const router = useRouter();
 const students = useStudents();
 
-const student = computed(() => students.value.find(({ id }) => String(id) === props.id));
+const index = computed(() => students.value.findIndex(({ id }) => String(id) === props.id));
+const student = computed(() => students.value[index.value]);
+const previous = computed(() => students.value[index.value - 1]);
+const next = computed(() => students.value[index.value + 1]);
 const isPassed = computed(() => !!student.value && student.value.grade >= PASS_GRADE);
+
+function openStudent(target?: Student) {
+  if (target) {
+    void router.push(`/students/${target.id}`);
+  }
+}
 
 function goBack() {
   void router.push('/students');
