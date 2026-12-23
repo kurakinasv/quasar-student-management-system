@@ -54,17 +54,19 @@
       <template #avatar>
         <q-icon name="error" />
       </template>
-      Студент с ID «{{ id }}» не найден
+      Студент с ID «{{ id }}» не найден. Через 3 секунды откроется список студентов
     </q-banner>
   </q-page>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import { useStudents } from '@/composables/useStudents';
 import { PASS_GRADE } from '@/constants';
 import type { Student } from '@/types/student';
+
+const REDIRECT_DELAY_MS = 3000;
 
 const props = defineProps<{
   id: string;
@@ -88,4 +90,16 @@ function openStudent(target?: Student) {
 function goBack() {
   void router.push('/students');
 }
+
+// watch, а не onMounted: при смене :id компонент не пересоздаётся
+watch(
+  () => props.id,
+  (_id, _oldId, onCleanup) => {
+    if (student.value) return;
+
+    const timer = setTimeout(goBack, REDIRECT_DELAY_MS);
+    onCleanup(() => clearTimeout(timer));
+  },
+  { immediate: true },
+);
 </script>
