@@ -27,6 +27,8 @@ export const useStudentsStore = defineStore('students', () => {
     () => students.value.filter((student) => student.grade >= PASS_GRADE).length,
   );
 
+  const failedCount = computed(() => total.value - passedCount.value);
+
   function addStudent(data: StudentFormData) {
     const id = Math.max(0, ...students.value.map((student) => student.id)) + 1;
     const addedAt = date.formatDate(Date.now(), 'YYYY-MM-DD');
@@ -55,6 +57,7 @@ export const useStudentsStore = defineStore('students', () => {
     total,
     average,
     passedCount,
+    failedCount,
     addStudent,
     updateStudent,
     removeStudent,

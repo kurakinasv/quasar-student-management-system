@@ -7,6 +7,7 @@
         <div>Всего студентов: {{ total }}</div>
         <div>Средний балл: {{ average }}</div>
         <div>Сдали: {{ passedCount }}</div>
+        <div>Не сдали: {{ failedCount }}</div>
       </q-card-section>
     </q-card>
 
@@ -30,5 +31,5 @@
 import { storeToRefs } from 'pinia';
 import { useStudentsStore } from '@/stores/students';
 
-const { students, total, average, passedCount } = storeToRefs(useStudentsStore());
+const { students, total, average, passedCount, failedCount } = storeToRefs(useStudentsStore());
 </script>
