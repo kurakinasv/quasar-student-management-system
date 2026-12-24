@@ -8,6 +8,9 @@
         <div>Средний балл: {{ average }}</div>
         <div>Сдали: {{ passedCount }}</div>
         <div>Не сдали: {{ failedCount }}</div>
+        <div v-if="bestStudent">
+          Лучший студент: {{ bestStudent.name }}, оценка {{ bestStudent.grade }}
+        </div>
       </q-card-section>
     </q-card>
 
@@ -31,5 +34,6 @@
 import { storeToRefs } from 'pinia';
 import { useStudentsStore } from '@/stores/students';
 
-const { students, total, average, passedCount, failedCount } = storeToRefs(useStudentsStore());
+const { students, total, average, passedCount, failedCount, bestStudent } =
+  storeToRefs(useStudentsStore());
 </script>
