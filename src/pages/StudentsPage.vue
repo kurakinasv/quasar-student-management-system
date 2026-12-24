@@ -211,26 +211,26 @@ async function onSave(data: StudentFormData) {
   });
 }
 
-function openGradePrompt(student: Student) {
+function openGradePrompt(student: Student, value = String(student.grade)) {
   $q.dialog({
     title: 'Новая оценка',
     message: `${student.name}, оценка от 0 до 100`,
-    prompt: { model: String(student.grade), type: 'number' },
+    prompt: {
+      model: value,
+      type: 'number',
+      // Пустую строку проверяем отдельно: Number('') === 0
+      isValid: (val) => !!val && Number(val) >= 0 && Number(val) <= 100,
+    },
     cancel: 'Отмена',
     ok: 'Сохранить',
-  }).onOk((value: string) => void saveGrade(student.id, value));
+  }).onOk((newValue: string) => void saveGrade(student, newValue));
 }
 
-async function saveGrade(id: number, value: string) {
-  const grade = Number(value);
-  // Пустую строку проверяем отдельно: Number('') === 0
-  if (!value || !(grade >= 0 && grade <= 100)) {
-    $q.notify({ type: 'negative', message: 'Введите число от 0 до 100' });
-    return;
-  }
-
-  if (!(await store.updateStudent(id, { grade }))) {
+async function saveGrade(student: Student, value: string) {
+  if (!(await store.updateStudent(student.id, { grade: Number(value) }))) {
     notifyError();
+    // Окно уже закрылось: открываем снова с введённым значением
+    openGradePrompt(student, value);
     return;
   }
 

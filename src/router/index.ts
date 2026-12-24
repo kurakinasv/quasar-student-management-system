@@ -39,6 +39,9 @@ export default defineRouter((/* { store, ssrContext } */) => {
     if (to.meta.requiresAuth && !useAuthStore().isAuthenticated) {
       return { name: 'login', query: { redirect: to.fullPath } };
     }
+    if (to.name === 'login' && useAuthStore().isAuthenticated) {
+      return { name: 'students' };
+    }
     return true;
   });
 

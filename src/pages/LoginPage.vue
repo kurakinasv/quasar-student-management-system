@@ -3,7 +3,7 @@
     <q-card class="login-card">
       <q-card-section class="text-h6">Вход в систему</q-card-section>
 
-      <q-form @submit="onSubmit">
+      <q-form greedy @submit="onSubmit">
         <q-card-section class="q-pt-none q-gutter-y-xs">
           <q-input
             v-model="username"

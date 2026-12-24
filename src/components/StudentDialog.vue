@@ -1,7 +1,7 @@
 <template>
   <q-dialog v-model="open" persistent @before-show="fillForm">
     <q-card class="student-dialog">
-      <q-form @submit="onSubmit">
+      <q-form greedy @submit="onSubmit">
         <q-card-section class="text-h6">
           {{ student ? 'Редактировать студента' : 'Новый студент' }}
         </q-card-section>

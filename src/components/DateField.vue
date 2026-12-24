@@ -1,5 +1,14 @@
 <template>
-  <q-input v-model="value" :label="label" outlined :disable="disable" lazy-rules :rules="rules">
+  <q-input
+    v-model="value"
+    :label="label"
+    outlined
+    mask="####-##-##"
+    hint="ГГГГ-ММ-ДД"
+    :disable="disable"
+    lazy-rules
+    :rules="[...rules, (val) => isValidDay(val) || 'Такой даты нет, формат ГГГГ-ММ-ДД']"
+  >
     <template #append>
       <q-icon name="event" class="cursor-pointer">
         <q-popup-proxy cover transition-show="scale" transition-hide="scale">
@@ -16,6 +25,7 @@
 
 <script setup lang="ts">
 import type { ValidationRule } from 'quasar';
+import { isValidDay } from '@/utils/date';
 
 /** ГГГГ-ММ-ДД */
 const value = defineModel<string>({ required: true });

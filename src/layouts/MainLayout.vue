@@ -81,7 +81,11 @@
     </q-drawer>
 
     <q-page-container>
-      <q-banner v-if="store.error" class="bg-red-1 text-negative" role="alert">
+      <q-banner
+        v-if="auth.isAuthenticated && store.error"
+        class="bg-red-1 text-negative"
+        role="alert"
+      >
         {{ store.error }}
         <template #action>
           <q-btn
@@ -100,7 +104,7 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
+import { ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import EssentialLink, { type EssentialLinkProps } from '@/components/EssentialLink.vue';
 import { useAuthStore } from '@/stores/auth';
@@ -166,5 +170,12 @@ function onLogout() {
   void router.push({ name: 'login' });
 }
 
-onMounted(() => store.loadStudents());
+// До входа список не запрашиваем: он нужен только защищённым страницам
+watch(
+  () => auth.isAuthenticated,
+  (isAuthenticated) => {
+    if (isAuthenticated) void store.loadStudents();
+  },
+  { immediate: true },
+);
 </script>
