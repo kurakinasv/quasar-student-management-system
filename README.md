@@ -7,6 +7,14 @@ pnpm install
 # or: yarn/npm/bun install
 ```
 
+### Start the training API (JSON Server, http://localhost:3000)
+
+Keep it running in a separate terminal: the students list is stored in `db.json`.
+
+```bash
+npm run api
+```
+
 ### Start the app in development mode (HMR, error reporting, etc.)
 
 ```bash
