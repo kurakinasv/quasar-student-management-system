@@ -24,6 +24,14 @@
             :label="isPassed ? 'Сдал' : 'Не сдал'"
           />
         </div>
+        <q-btn
+          color="primary"
+          icon="trending_up"
+          :label="`Повысить оценку на ${GRADE_STEP}`"
+          no-caps
+          :disable="student.grade >= MAX_GRADE"
+          @click="store.raiseGrade(student.id)"
+        />
       </q-card-section>
 
       <q-separator />
@@ -63,7 +71,7 @@
 import { computed, watch } from 'vue';
 import { storeToRefs } from 'pinia';
 import { useRouter } from 'vue-router';
-import { PASS_GRADE } from '@/constants';
+import { GRADE_STEP, MAX_GRADE, PASS_GRADE } from '@/constants';
 import { useStudentsStore } from '@/stores/students';
 import type { Student } from '@/types/student';
 
@@ -74,7 +82,8 @@ const props = defineProps<{
 }>();
 
 const router = useRouter();
-const { students } = storeToRefs(useStudentsStore());
+const store = useStudentsStore();
+const { students } = storeToRefs(store);
 
 const index = computed(() => students.value.findIndex(({ id }) => String(id) === props.id));
 const student = computed(() => students.value[index.value]);

@@ -2,7 +2,7 @@ import { computed } from 'vue';
 import { date } from 'quasar';
 import { defineStore } from 'pinia';
 import { useLocalStorage } from '@/composables/useLocalStorage';
-import { PASS_GRADE } from '@/constants';
+import { GRADE_STEP, MAX_GRADE, PASS_GRADE } from '@/constants';
 import type { Student, StudentFormData } from '@/types/student';
 
 export const useStudentsStore = defineStore('students', () => {
@@ -51,6 +51,13 @@ export const useStudentsStore = defineStore('students', () => {
     return true;
   }
 
+  function raiseGrade(id: number) {
+    const student = students.value.find((item) => item.id === id);
+    if (!student) return;
+
+    student.grade = Math.min(student.grade + GRADE_STEP, MAX_GRADE);
+  }
+
   function removeStudents(ids: number[]) {
     students.value = students.value.filter((student) => !ids.includes(student.id));
   }
@@ -68,6 +75,7 @@ export const useStudentsStore = defineStore('students', () => {
     bestStudent,
     addStudent,
     updateStudent,
+    raiseGrade,
     removeStudent,
     removeStudents,
   };
