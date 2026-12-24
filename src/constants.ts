@@ -1,3 +1,13 @@
+import type { StudentStatus } from '@/types/student';
+
 export const PASS_GRADE = 60;
 export const MAX_GRADE = 100;
 export const GRADE_STEP = 5;
+
+export const GROUPS = ['ФР-101', 'ФР-102', 'БЭ-201', 'АН-101'];
+
+export const STUDENT_STATUSES: Record<StudentStatus, { label: string; color: string }> = {
+  active: { label: 'Активен', color: 'positive' },
+  leave: { label: 'Академический отпуск', color: 'warning' },
+  expelled: { label: 'Отчислен', color: 'negative' },
+};

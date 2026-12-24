@@ -20,6 +20,15 @@
       <q-separator />
 
       <q-card-section class="q-gutter-y-sm">
+        <div>Группа: {{ student.group }}</div>
+        <div>Дата поступления: {{ formatDay(student.enrollmentDate) }}</div>
+        <div>
+          Статус обучения:
+          <q-badge v-bind="STUDENT_STATUSES[student.status]" />
+        </div>
+        <div v-if="student.status === 'expelled'" class="text-negative">
+          Причина отчисления: {{ student.expelledReason }}
+        </div>
         <div>Оценка: {{ student.grade }}</div>
         <div>
           Статус:
@@ -77,9 +86,10 @@ import { computed, watch } from 'vue';
 import { storeToRefs } from 'pinia';
 import { useQuasar } from 'quasar';
 import { useRouter } from 'vue-router';
-import { GRADE_STEP, MAX_GRADE, PASS_GRADE } from '@/constants';
+import { GRADE_STEP, MAX_GRADE, PASS_GRADE, STUDENT_STATUSES } from '@/constants';
 import { useStudentsStore } from '@/stores/students';
 import type { Student } from '@/types/student';
+import { formatDay } from '@/utils/date';
 
 const REDIRECT_DELAY_MS = 3000;
 

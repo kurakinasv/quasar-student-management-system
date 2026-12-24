@@ -6,12 +6,19 @@ const routes: RouteRecordRaw[] = [
     component: () => import('@/layouts/MainLayout.vue'),
     children: [
       { path: '', name: 'home', component: () => import('@/pages/IndexPage.vue') },
-      { path: 'students', name: 'students', component: () => import('@/pages/StudentsPage.vue') },
+      { path: 'login', name: 'login', component: () => import('@/pages/LoginPage.vue') },
+      {
+        path: 'students',
+        name: 'students',
+        component: () => import('@/pages/StudentsPage.vue'),
+        meta: { requiresAuth: true },
+      },
       {
         path: 'students/:id',
         name: 'student',
         component: () => import('@/pages/StudentPage.vue'),
         props: true,
+        meta: { requiresAuth: true },
       },
       { path: 'second', name: 'second', component: () => import('@/pages/SecondPage.vue') },
       { path: 'books', name: 'books', component: () => import('@/pages/BooksPage.vue') },

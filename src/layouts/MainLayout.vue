@@ -7,6 +7,15 @@
         <q-toolbar-title> Quasar App </q-toolbar-title>
 
         <div>Quasar v{{ $q.version }}</div>
+        <q-btn
+          v-if="auth.isAuthenticated"
+          class="q-ml-md"
+          flat
+          icon="logout"
+          label="Выйти"
+          no-caps
+          @click="onLogout"
+        />
       </q-toolbar>
     </q-header>
 
@@ -91,9 +100,13 @@
 
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
+import { useRouter } from 'vue-router';
 import EssentialLink, { type EssentialLinkProps } from '@/components/EssentialLink.vue';
+import { useAuthStore } from '@/stores/auth';
 import { useStudentsStore } from '@/stores/students';
 
+const router = useRouter();
+const auth = useAuthStore();
 const store = useStudentsStore();
 
 const linksList: EssentialLinkProps[] = [
@@ -145,6 +158,11 @@ const leftDrawerOpen = ref(false);
 
 function toggleLeftDrawer() {
   leftDrawerOpen.value = !leftDrawerOpen.value;
+}
+
+function onLogout() {
+  auth.logout();
+  void router.push({ name: 'login' });
 }
 
 onMounted(() => store.loadStudents());

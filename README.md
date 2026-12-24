@@ -9,7 +9,7 @@ pnpm install
 
 ### Start the training API (JSON Server, http://localhost:3000)
 
-Keep it running in a separate terminal: the students list is stored in `db.json`.
+Keep it running in a separate terminal: the students list is stored in `db.json`. Training login: `teacher` / `12345`.
 
 ```bash
 npm run api

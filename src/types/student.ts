@@ -1,10 +1,17 @@
+export type StudentStatus = 'active' | 'leave' | 'expelled';
+
 export interface Student {
   id: number;
   name: string;
   group: string;
   grade: number;
   /** ГГГГ-ММ-ДД */
+  enrollmentDate: string;
+  status: StudentStatus;
+  /** Пустая строка, если студент не отчислен */
+  expelledReason: string;
+  /** ГГГГ-ММ-ДД */
   addedAt: string;
 }
 
-export type StudentFormData = Pick<Student, 'name' | 'group' | 'grade'>;
+export type StudentFormData = Omit<Student, 'id' | 'addedAt'>;

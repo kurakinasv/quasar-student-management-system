@@ -1,10 +1,5 @@
-import axios from 'axios';
+import { api } from '@/services/api';
 import type { Student, StudentFormData } from '@/types/student';
-
-const api = axios.create({
-  baseURL: 'http://localhost:3000',
-  timeout: 5000,
-});
 
 export async function getStudents() {
   const { data } = await api.get<Student[]>('/students');
@@ -24,11 +19,4 @@ export async function patchStudent(id: number, student: Partial<StudentFormData>
 
 export async function deleteStudent(id: number) {
   await api.delete(`/students/${id}`);
-}
-
-export function errorMessage(error: unknown) {
-  if (axios.isAxiosError(error) && error.response) {
-    return `Ошибка сервера: HTTP ${error.response.status}`;
-  }
-  return 'Не удалось связаться с сервером. Проверьте API.';
 }

@@ -2,13 +2,8 @@ import { computed, ref } from 'vue';
 import { date } from 'quasar';
 import { defineStore } from 'pinia';
 import { GRADE_STEP, MAX_GRADE, PASS_GRADE } from '@/constants';
-import {
-  createStudent,
-  deleteStudent,
-  errorMessage,
-  getStudents,
-  patchStudent,
-} from '@/services/studentsApi';
+import { errorMessage } from '@/services/api';
+import { createStudent, deleteStudent, getStudents, patchStudent } from '@/services/studentsApi';
 import type { Student, StudentFormData } from '@/types/student';
 
 export const useStudentsStore = defineStore('students', () => {

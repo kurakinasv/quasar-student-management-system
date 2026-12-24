@@ -8,7 +8,7 @@
 
         <q-card-section class="q-pt-none q-gutter-y-xs">
           <q-input
-            v-model="name"
+            v-model="form.name"
             label="Имя"
             outlined
             autofocus
@@ -16,16 +16,17 @@
             lazy-rules
             :rules="[(val) => val.trim().length >= 2 || 'Не короче 2 символов']"
           />
-          <q-input
-            v-model="group"
+          <q-select
+            v-model="form.group"
+            :options="GROUPS"
             label="Группа"
             outlined
             :disable="saving"
             lazy-rules
-            :rules="[(val) => !!val.trim() || 'Укажите группу']"
+            :rules="[(val) => !!val || 'Выберите группу']"
           />
           <q-input
-            v-model.number="grade"
+            v-model.number="form.grade"
             label="Оценка"
             type="number"
             step="any"
@@ -35,6 +36,27 @@
             :rules="[
               (val) => (typeof val === 'number' && val >= 0 && val <= 100) || 'Число от 0 до 100',
             ]"
+          />
+          <DateField
+            v-model="form.enrollmentDate"
+            label="Дата поступления"
+            :disable="saving"
+            :rules="[(val) => !!val || 'Укажите дату']"
+          />
+          <q-option-group
+            v-model="form.status"
+            :options="statusOptions"
+            :disable="saving"
+            aria-label="Статус обучения"
+          />
+          <q-input
+            v-if="form.status === 'expelled'"
+            v-model="form.expelledReason"
+            label="Причина отчисления"
+            outlined
+            :disable="saving"
+            lazy-rules
+            :rules="[(val) => !!val.trim() || 'Укажите причину отчисления']"
           />
         </q-card-section>
 
@@ -48,7 +70,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
+import { reactive } from 'vue';
+import DateField from '@/components/DateField.vue';
+import { GROUPS, STUDENT_STATUSES } from '@/constants';
 import type { Student, StudentFormData } from '@/types/student';
 
 const open = defineModel<boolean>({ required: true });
@@ -63,14 +87,26 @@ const emit = defineEmits<{
   save: [data: StudentFormData];
 }>();
 
-const name = ref('');
-const group = ref('');
-const grade = ref<number | null>(null);
+const statusOptions = Object.entries(STUDENT_STATUSES).map(([value, { label }]) => ({
+  value,
+  label,
+}));
+
+const form = reactive(getFormValues(null));
+
+function getFormValues(student: Student | null) {
+  return {
+    name: student?.name ?? '',
+    group: student?.group ?? '',
+    grade: student?.grade ?? null,
+    enrollmentDate: student?.enrollmentDate ?? '',
+    status: student?.status ?? 'active',
+    expelledReason: student?.expelledReason ?? '',
+  };
+}
 
 function fillForm() {
-  name.value = props.student?.name ?? '';
-  group.value = props.student?.group ?? '';
-  grade.value = props.student?.grade ?? null;
+  Object.assign(form, getFormValues(props.student));
 }
 
 // Окно закрывает родитель после успешного ответа сервера
@@ -78,9 +114,12 @@ function onSubmit() {
   if (props.saving) return;
 
   emit('save', {
-    name: name.value.trim(),
-    group: group.value.trim(),
-    grade: grade.value ?? 0,
+    name: form.name.trim(),
+    group: form.group,
+    grade: form.grade ?? 0,
+    enrollmentDate: form.enrollmentDate,
+    status: form.status,
+    expelledReason: form.status === 'expelled' ? form.expelledReason.trim() : '',
   });
 }
 </script>

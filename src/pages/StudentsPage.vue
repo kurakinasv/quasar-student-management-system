@@ -57,6 +57,12 @@
         </q-td>
       </template>
 
+      <template #body-cell-enrollmentStatus="cell">
+        <q-td :props="cell">
+          <q-badge v-bind="STUDENT_STATUSES[cell.row.status as StudentStatus]" />
+        </q-td>
+      </template>
+
       <template #body-cell-actions="cell">
         <q-td :props="cell">
           <q-btn
@@ -110,9 +116,10 @@ import { computed, ref, watch } from 'vue';
 import { storeToRefs } from 'pinia';
 import { useQuasar, type QTableColumn } from 'quasar';
 import StudentDialog from '@/components/StudentDialog.vue';
-import { PASS_GRADE } from '@/constants';
+import { PASS_GRADE, STUDENT_STATUSES } from '@/constants';
 import { useStudentsStore } from '@/stores/students';
-import type { Student, StudentFormData } from '@/types/student';
+import type { Student, StudentFormData, StudentStatus } from '@/types/student';
+import { formatDay } from '@/utils/date';
 
 const $q = useQuasar();
 
@@ -132,12 +139,18 @@ const columns: QTableColumn<Student>[] = [
     align: 'center',
   },
   {
+    name: 'enrollmentStatus',
+    label: 'Статус обучения',
+    field: 'status',
+    align: 'center',
+    sortable: true,
+  },
+  {
     name: 'addedAt',
     label: 'Добавлен',
     field: 'addedAt',
     align: 'left',
-    // Без new Date(): дата без времени парсится как UTC и может сдвинуться на день
-    format: (value: string) => value.split('-').reverse().join('.'),
+    format: formatDay,
   },
   { name: 'actions', label: 'Действия', field: () => '', align: 'right' },
 ];
