@@ -104,10 +104,10 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
+import { computed, watch } from 'vue';
 import { storeToRefs } from 'pinia';
 import { useQuasar } from 'quasar';
-import { useRouter } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { GRADE_STEP, MAX_GRADE, PASS_GRADE, STUDENT_STATUSES } from '@/constants';
 import { useStudentsStore } from '@/stores/students';
 import type { Student } from '@/types/student';
@@ -127,11 +127,16 @@ const props = defineProps<{
 }>();
 
 const $q = useQuasar();
+const route = useRoute();
 const router = useRouter();
 const store = useStudentsStore();
 const { students, loading, saving, loaded, error } = storeToRefs(store);
 
-const tab = ref('info');
+// Вкладка хранится в адресе (?tab=history), чтобы на неё можно было дать ссылку
+const tab = computed({
+  get: () => (route.query.tab === 'history' ? 'history' : 'info'),
+  set: (value) => void router.replace({ query: { ...route.query, tab: value } }),
+});
 
 const index = computed(() => students.value.findIndex(({ id }) => String(id) === props.id));
 const student = computed(() => students.value[index.value]);
@@ -142,7 +147,7 @@ const isPassed = computed(() => !!student.value && student.value.grade >= PASS_G
 
 function openStudent(target?: Student) {
   if (target) {
-    void router.push({ name: 'student', params: { id: target.id } });
+    void router.push({ name: 'student', params: { id: target.id }, query: route.query });
   }
 }
 
