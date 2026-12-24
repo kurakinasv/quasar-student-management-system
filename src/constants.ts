@@ -9,8 +9,11 @@ export const LOGIN_LOCK_SECONDS = 10;
 
 export const GROUPS = ['ФР-101', 'ФР-102', 'БЭ-201', 'АН-101'];
 
-export const STUDENT_STATUSES: Record<StudentStatus, { label: string; color: string }> = {
+export const STUDENT_STATUSES: Record<
+  StudentStatus,
+  { label: string; color: string; textColor?: string }
+> = {
   active: { label: 'Активен', color: 'positive' },
-  leave: { label: 'Академический отпуск', color: 'warning' },
+  leave: { label: 'Академический отпуск', color: 'warning', textColor: 'black' },
   expelled: { label: 'Отчислен', color: 'negative' },
 };

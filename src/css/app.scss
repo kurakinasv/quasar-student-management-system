@@ -1,1 +1,25 @@
 // app global css
+
+// Фирменные синий и красный слишком тёмные для текста на тёмном фоне.
+// Меняем только цвет текста: фон кнопок и значков остаётся прежним
+body.body--dark {
+  .text-primary {
+    color: #64b5f6 !important;
+  }
+
+  .text-negative {
+    color: #ff8a80 !important;
+  }
+
+  // Эти элементы Quasar красит напрямую, без классов text-*
+  .q-item.q-router-link--active,
+  .q-field__control,
+  .q-stepper__tab--active,
+  .q-stepper__tab--done {
+    color: #64b5f6;
+  }
+
+  .q-field--error .q-field__bottom {
+    color: #ff8a80;
+  }
+}

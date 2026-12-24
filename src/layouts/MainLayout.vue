@@ -6,14 +6,15 @@
 
         <q-toolbar-title> Quasar App </q-toolbar-title>
 
-        <div>Quasar v{{ $q.version }}</div>
+        <div class="gt-xs">Quasar v{{ $q.version }}</div>
         <div v-if="auth.user" class="q-ml-md">{{ auth.user.name }}</div>
         <q-btn
           v-if="auth.isAuthenticated"
           class="q-ml-sm"
           flat
           icon="logout"
-          label="Выйти"
+          :label="$q.screen.xs ? undefined : 'Выйти'"
+          aria-label="Выйти"
           no-caps
           @click="onLogout"
         />
@@ -93,7 +94,7 @@
     <q-page-container>
       <q-banner
         v-if="auth.isAuthenticated && store.error"
-        class="bg-red-1 text-negative"
+        :class="$q.dark.isActive ? 'bg-red-10 text-white' : 'bg-red-1 text-negative'"
         role="alert"
       >
         {{ store.error }}
