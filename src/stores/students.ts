@@ -90,11 +90,11 @@ export const useStudentsStore = defineStore('students', () => {
     });
   }
 
-  function raiseGrade(id: number) {
+  async function raiseGrade(id: number) {
     const student = students.value.find((item) => item.id === id);
-    if (!student) return;
+    if (!student) return false;
 
-    student.grade = Math.min(student.grade + GRADE_STEP, MAX_GRADE);
+    return updateStudent(id, { grade: Math.min(student.grade + GRADE_STEP, MAX_GRADE) });
   }
 
   function removeStudents(ids: number[]) {

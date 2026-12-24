@@ -33,8 +33,9 @@
           icon="trending_up"
           :label="`Повысить оценку на ${GRADE_STEP}`"
           no-caps
+          :loading="saving"
           :disable="student.grade >= MAX_GRADE"
-          @click="store.raiseGrade(student.id)"
+          @click="raiseGrade(student.id)"
         />
       </q-card-section>
 
@@ -74,6 +75,7 @@
 <script setup lang="ts">
 import { computed, watch } from 'vue';
 import { storeToRefs } from 'pinia';
+import { useQuasar } from 'quasar';
 import { useRouter } from 'vue-router';
 import { GRADE_STEP, MAX_GRADE, PASS_GRADE } from '@/constants';
 import { useStudentsStore } from '@/stores/students';
@@ -85,9 +87,10 @@ const props = defineProps<{
   id: string;
 }>();
 
+const $q = useQuasar();
 const router = useRouter();
 const store = useStudentsStore();
-const { students, loading, loaded } = storeToRefs(store);
+const { students, loading, saving, loaded, error } = storeToRefs(store);
 
 const index = computed(() => students.value.findIndex(({ id }) => String(id) === props.id));
 const student = computed(() => students.value[index.value]);
@@ -99,6 +102,14 @@ const isPassed = computed(() => !!student.value && student.value.grade >= PASS_G
 function openStudent(target?: Student) {
   if (target) {
     void router.push({ name: 'student', params: { id: target.id } });
+  }
+}
+
+async function raiseGrade(id: number) {
+  if (await store.raiseGrade(id)) {
+    $q.notify({ type: 'positive', message: 'Оценка повышена' });
+  } else {
+    $q.notify({ type: 'negative', message: error.value || 'Повторите позже' });
   }
 }
 
