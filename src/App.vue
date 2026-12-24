@@ -12,7 +12,7 @@ const settings = useSettingsStore();
 
 watch(
   () => settings.theme,
-  (theme) => $q.dark.set(theme === 'dark'),
+  (theme) => $q.dark.set(theme === 'auto' ? 'auto' : theme === 'dark'),
   { immediate: true },
 );
 </script>

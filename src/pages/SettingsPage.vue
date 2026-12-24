@@ -23,5 +23,6 @@ const settings = useSettingsStore();
 const themeOptions: { label: string; value: Theme }[] = [
   { label: 'Светлая', value: 'light' },
   { label: 'Тёмная', value: 'dark' },
+  { label: 'Как в системе', value: 'auto' },
 ];
 </script>
