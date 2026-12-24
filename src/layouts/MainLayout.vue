@@ -7,9 +7,10 @@
         <q-toolbar-title> Quasar App </q-toolbar-title>
 
         <div>Quasar v{{ $q.version }}</div>
+        <div v-if="auth.user" class="q-ml-md">{{ auth.user.name }}</div>
         <q-btn
           v-if="auth.isAuthenticated"
-          class="q-ml-md"
+          class="q-ml-sm"
           flat
           icon="logout"
           label="Выйти"
