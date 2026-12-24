@@ -1,0 +1,1 @@
+import{A as e,k as t}from"./index-BVHx-6Jr.js";import{nt as n}from"./QIcon-C5GLQWxq.js";function r(){return n(e)}function i(e){return n(t)}export{r as n,i as t};

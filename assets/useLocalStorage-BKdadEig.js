@@ -1,0 +1,1 @@
+import{Pt as e,St as t}from"./QIcon-C5GLQWxq.js";function n(n,r){let i=e(r);try{let e=localStorage.getItem(n);e&&(i.value=JSON.parse(e))}catch(e){console.warn(`Не удалось прочитать`,n,e)}return t(i,e=>localStorage.setItem(n,JSON.stringify(e)),{deep:!0}),i}export{n as t};
