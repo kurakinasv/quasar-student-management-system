@@ -62,6 +62,16 @@
           </q-item-section>
         </q-item>
 
+        <q-item clickable to="/settings">
+          <q-item-section avatar>
+            <q-icon name="settings" />
+          </q-item-section>
+
+          <q-item-section>
+            <q-item-label>Настройки</q-item-label>
+          </q-item-section>
+        </q-item>
+
         <q-item clickable to="/about">
           <q-item-section avatar>
             <q-icon name="info" />

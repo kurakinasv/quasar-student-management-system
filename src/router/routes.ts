@@ -28,6 +28,7 @@ const routes: RouteRecordRaw[] = [
       { path: 'second', name: 'second', component: () => import('@/pages/SecondPage.vue') },
       { path: 'books', name: 'books', component: () => import('@/pages/BooksPage.vue') },
       { path: 'contacts', name: 'contacts', component: () => import('@/pages/ContactsPage.vue') },
+      { path: 'settings', name: 'settings', component: () => import('@/pages/SettingsPage.vue') },
       { path: 'about', name: 'about', component: () => import('@/pages/AboutPage.vue') },
     ],
   },

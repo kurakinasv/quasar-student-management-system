@@ -6,6 +6,25 @@
       <q-badge color="primary" class="q-pa-sm">Средний балл: {{ average }}</q-badge>
     </div>
 
+    <div class="row items-center justify-end q-gutter-sm q-mb-md">
+      <q-btn flat round icon="refresh" aria-label="Обновить" :disable="busy" @click="refresh" />
+      <q-btn
+        v-if="selected.length"
+        flat
+        color="negative"
+        icon="delete"
+        :label="`Удалить (${selected.length})`"
+        :disable="locked"
+        @click="confirmDeleteSelected"
+      />
+      <q-input v-model="search" dense outlined placeholder="Поиск по имени">
+        <template #append>
+          <q-icon name="search" />
+        </template>
+      </q-input>
+      <q-btn color="primary" icon="add" label="Добавить" :disable="locked" @click="openAdd" />
+    </div>
+
     <q-table
       v-model:pagination="pagination"
       v-model:selected="selected"
@@ -15,45 +34,15 @@
       row-key="id"
       :rows-per-page-options="[5, 10, 20]"
       selection="multiple"
+      :grid="$q.screen.lt.md"
       :loading="loading"
       :no-data-label="noDataLabel"
       flat
       bordered
     >
-      <template #top-right>
-        <q-btn
-          class="q-mr-sm"
-          flat
-          round
-          icon="refresh"
-          aria-label="Обновить"
-          :disable="busy"
-          @click="refresh"
-        />
-        <q-btn
-          v-if="selected.length"
-          class="q-mr-sm"
-          flat
-          color="negative"
-          icon="delete"
-          :label="`Удалить (${selected.length})`"
-          :disable="locked"
-          @click="confirmDeleteSelected"
-        />
-        <q-input v-model="search" class="q-mr-sm" dense outlined placeholder="Поиск по имени">
-          <template #append>
-            <q-icon name="search" />
-          </template>
-        </q-input>
-        <q-btn color="primary" icon="add" label="Добавить" :disable="locked" @click="openAdd" />
-      </template>
-
       <template #body-cell-grade="cell">
         <q-td :props="cell">
-          <q-badge
-            :color="cell.row.grade >= PASS_GRADE ? 'positive' : 'negative'"
-            :label="cell.row.grade"
-          />
+          <GradeBadge :grade="cell.row.grade" />
         </q-td>
       </template>
 
@@ -65,45 +54,40 @@
 
       <template #body-cell-actions="cell">
         <q-td :props="cell">
-          <q-btn
-            flat
-            dense
-            color="primary"
-            label="Подробнее"
-            no-caps
-            :to="{ name: 'student', params: { id: cell.row.id } }"
-          />
-          <q-btn
-            flat
-            round
-            dense
-            color="primary"
-            icon="grade"
-            aria-label="Изменить оценку"
-            :disable="locked"
-            @click="openGradePrompt(cell.row)"
-          />
-          <q-btn
-            flat
-            round
-            dense
-            color="primary"
-            icon="edit"
-            aria-label="Редактировать"
-            :disable="locked"
-            @click="openEdit(cell.row)"
-          />
-          <q-btn
-            flat
-            round
-            dense
-            color="negative"
-            icon="delete"
-            aria-label="Удалить"
-            :disable="locked"
-            @click="confirmDelete(cell.row)"
+          <StudentActions
+            :id="cell.row.id"
+            :locked="locked"
+            @grade="openGradePrompt(cell.row)"
+            @edit="openEdit(cell.row)"
+            @delete="confirmDelete(cell.row)"
           />
         </q-td>
+      </template>
+
+      <template #item="cell">
+        <div class="col-12 col-sm-6 q-pa-xs">
+          <q-card flat bordered>
+            <q-card-section class="row items-center no-wrap q-pb-none">
+              <q-checkbox v-model="cell.selected" dense class="q-mr-sm" aria-label="Выбрать" />
+              <div class="text-subtitle1 ellipsis">{{ cell.row.name }}</div>
+              <q-space />
+              <GradeBadge :grade="cell.row.grade" />
+            </q-card-section>
+            <q-card-section class="row items-center justify-between">
+              <div>{{ cell.row.group }}</div>
+              <q-badge v-bind="STUDENT_STATUSES[cell.row.status as StudentStatus]" />
+            </q-card-section>
+            <q-card-actions align="right">
+              <StudentActions
+                :id="cell.row.id"
+                :locked="locked"
+                @grade="openGradePrompt(cell.row)"
+                @edit="openEdit(cell.row)"
+                @delete="confirmDelete(cell.row)"
+              />
+            </q-card-actions>
+          </q-card>
+        </div>
       </template>
     </q-table>
 
@@ -115,6 +99,8 @@
 import { computed, ref, watch } from 'vue';
 import { storeToRefs } from 'pinia';
 import { useQuasar, type QTableColumn } from 'quasar';
+import GradeBadge from '@/components/GradeBadge.vue';
+import StudentActions from '@/components/StudentActions.vue';
 import StudentDialog from '@/components/StudentDialog.vue';
 import { PASS_GRADE, STUDENT_STATUSES } from '@/constants';
 import { useStudentsStore } from '@/stores/students';
