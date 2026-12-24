@@ -10,7 +10,11 @@
       @click="goBack"
     />
 
-    <q-card v-if="student" flat bordered>
+    <q-spinner v-if="loading" class="block" color="primary" size="40px" />
+
+    <div v-else-if="!loaded">Данные ещё не загружены.</div>
+
+    <q-card v-else-if="student" flat bordered>
       <q-card-section class="text-h5">{{ student.name }}</q-card-section>
 
       <q-separator />
@@ -58,7 +62,7 @@
       </q-card-actions>
     </q-card>
 
-    <q-banner v-else-if="isMissing" class="bg-negative text-white" rounded role="alert">
+    <q-banner v-else class="bg-negative text-white" rounded role="alert">
       <template #avatar>
         <q-icon name="error" />
       </template>

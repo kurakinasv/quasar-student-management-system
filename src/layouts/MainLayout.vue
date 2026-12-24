@@ -71,6 +71,19 @@
     </q-drawer>
 
     <q-page-container>
+      <q-banner v-if="store.error" class="bg-red-1 text-negative" role="alert">
+        {{ store.error }}
+        <template #action>
+          <q-btn
+            flat
+            label="Обновить данные"
+            no-caps
+            :disable="store.busy"
+            @click="store.loadStudents()"
+          />
+        </template>
+      </q-banner>
+
       <router-view />
     </q-page-container>
   </q-layout>

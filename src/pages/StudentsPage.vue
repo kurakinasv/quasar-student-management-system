@@ -15,11 +15,21 @@
       row-key="id"
       :rows-per-page-options="[5, 10, 20]"
       selection="multiple"
-      :no-data-label="search ? 'Ничего не найдено' : 'Студентов нет'"
+      :loading="loading"
+      :no-data-label="noDataLabel"
       flat
       bordered
     >
       <template #top-right>
+        <q-btn
+          class="q-mr-sm"
+          flat
+          round
+          icon="refresh"
+          aria-label="Обновить"
+          :disable="busy"
+          @click="refresh"
+        />
         <q-btn
           v-if="selected.length"
           class="q-mr-sm"
@@ -107,7 +117,7 @@ import type { Student, StudentFormData } from '@/types/student';
 const $q = useQuasar();
 
 const store = useStudentsStore();
-const { students, average, busy, loaded, error } = storeToRefs(store);
+const { students, average, loading, busy, loaded, error } = storeToRefs(store);
 
 const locked = computed(() => busy.value || !loaded.value);
 
@@ -141,9 +151,19 @@ const filteredStudents = computed(() => {
   return students.value.filter((student) => student.name.toLowerCase().includes(query));
 });
 
+const noDataLabel = computed(() => {
+  if (!loaded.value) return 'Данные не загружены';
+  return search.value ? 'Ничего не найдено' : 'Студентов нет';
+});
+
 watch(search, () => {
   pagination.value.page = 1;
 });
+
+function refresh() {
+  selected.value = [];
+  void store.loadStudents();
+}
 
 const dialogOpen = ref(false);
 // null — окно открыто для добавления
