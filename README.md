@@ -41,6 +41,22 @@ pnpm run lint:check
 quasar build
 ```
 
+The students API address is set at build time, `http://localhost:3000` by default:
+
+```bash
+API_URL=https://example.com/api quasar build
+```
+
+### Publish to GitHub Pages
+
+Builds the app and pushes `dist/spa` to the `gh-pages` branch of the `origin` remote. Then choose this branch and the `/ (root)` folder in the repository settings (Settings → Pages).
+
+```bash
+npm run deploy
+```
+
+GitHub Pages only serves static files: without a reachable API the login page shows a connection error, and the pages that need no login keep working.
+
 ### Customize the configuration
 
 See [Configuring quasar.config.js](https://v2.quasar.dev/quasar-cli-vite/quasar-config-file).

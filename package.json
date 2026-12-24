@@ -12,6 +12,7 @@
     "dev": "quasar dev",
     "api": "json-server --watch db.json --port 3000",
     "build": "quasar build",
+    "deploy": "quasar build && gh-pages --dist dist/spa --dotfiles",
     "typecheck": "vue-tsc --noEmit",
     "postinstall": "quasar prepare --silent"
   },
@@ -27,6 +28,7 @@
     "@eslint/js": "^10.0.1",
     "eslint": "^10.8.0",
     "eslint-plugin-vue": "^10.8.0",
+    "gh-pages": "^6.3.0",
     "globals": "^17.4.0",
     "json-server": "0.17.4",
     "@vue/eslint-config-typescript": "^14.7.0",

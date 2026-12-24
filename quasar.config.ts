@@ -51,9 +51,12 @@ export default defineConfig((/* ctx */) => {
       vueRouterMode: 'hash', // available values: 'hash', 'history'
       // vueRouterBase,
 
-      // publicPath: '/',
+      // Относительные пути: сборка работает из любой папки, в том числе username.github.io/repo/
+      publicPath: './',
       // define: {},
-      // defineEnv: {}
+      defineEnv: {
+        API_URL: process.env.API_URL || 'http://localhost:3000'
+      },
       // ignorePublicFolder: true,
       // minify: false,
       // distDir
