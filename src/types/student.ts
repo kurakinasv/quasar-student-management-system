@@ -17,3 +17,6 @@ export interface Student {
 }
 
 export type StudentFormData = Omit<Student, 'id' | 'addedAt'>;
+
+/** Значения полей формы: оценка может быть ещё не введена */
+export type StudentFormValues = Omit<StudentFormData, 'grade'> & { grade: number | null };
