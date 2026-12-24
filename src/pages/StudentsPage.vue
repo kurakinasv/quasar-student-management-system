@@ -27,6 +27,7 @@
           color="negative"
           icon="delete"
           :label="`Удалить (${selected.length})`"
+          :disable="locked"
           @click="confirmDeleteSelected"
         />
         <q-input v-model="search" class="q-mr-sm" dense outlined placeholder="Поиск по имени">
@@ -34,7 +35,7 @@
             <q-icon name="search" />
           </template>
         </q-input>
-        <q-btn color="primary" icon="add" label="Добавить" @click="openAdd" />
+        <q-btn color="primary" icon="add" label="Добавить" :disable="locked" @click="openAdd" />
       </template>
 
       <template #body-cell-grade="cell">
@@ -63,6 +64,7 @@
             color="primary"
             icon="grade"
             aria-label="Изменить оценку"
+            :disable="locked"
             @click="openGradePrompt(cell.row)"
           />
           <q-btn
@@ -72,6 +74,7 @@
             color="primary"
             icon="edit"
             aria-label="Редактировать"
+            :disable="locked"
             @click="openEdit(cell.row)"
           />
           <q-btn
@@ -81,6 +84,7 @@
             color="negative"
             icon="delete"
             aria-label="Удалить"
+            :disable="locked"
             @click="confirmDelete(cell.row)"
           />
         </q-td>
@@ -103,7 +107,9 @@ import type { Student, StudentFormData } from '@/types/student';
 const $q = useQuasar();
 
 const store = useStudentsStore();
-const { students, average } = storeToRefs(store);
+const { students, average, busy, loaded, error } = storeToRefs(store);
+
+const locked = computed(() => busy.value || !loaded.value);
 
 const columns: QTableColumn<Student>[] = [
   { name: 'name', label: 'Имя', field: 'name', align: 'left', sortable: true },
@@ -153,18 +159,22 @@ function openEdit(student: Student) {
   dialogOpen.value = true;
 }
 
-function onSave(data: StudentFormData) {
-  if (editing.value) {
-    if (!store.updateStudent(editing.value.id, data)) {
-      $q.notify({ type: 'negative', message: 'Студент не найден' });
-      return;
-    }
-    $q.notify({ type: 'positive', message: 'Данные сохранены' });
+function notifyError() {
+  $q.notify({ type: 'negative', message: error.value || 'Повторите позже' });
+}
+
+async function onSave(data: StudentFormData) {
+  const student = editing.value;
+  const ok = student ? await store.updateStudent(student.id, data) : await store.addStudent(data);
+  if (!ok) {
+    notifyError();
     return;
   }
 
-  store.addStudent(data);
-  $q.notify({ type: 'positive', message: `Студент ${data.name} добавлен` });
+  $q.notify({
+    type: 'positive',
+    message: student ? 'Данные сохранены' : `Студент ${data.name} добавлен`,
+  });
 }
 
 function openGradePrompt(student: Student) {
@@ -174,17 +184,23 @@ function openGradePrompt(student: Student) {
     prompt: { model: String(student.grade), type: 'number' },
     cancel: 'Отмена',
     ok: 'Сохранить',
-  }).onOk((value: string) => {
-    const grade = Number(value);
-    // Пустую строку проверяем отдельно: Number('') === 0
-    if (!value || !(grade >= 0 && grade <= 100)) {
-      $q.notify({ type: 'negative', message: 'Введите число от 0 до 100' });
-      return;
-    }
+  }).onOk((value: string) => void saveGrade(student.id, value));
+}
 
-    store.updateStudent(student.id, { grade });
-    $q.notify({ type: 'positive', message: 'Оценка обновлена' });
-  });
+async function saveGrade(id: number, value: string) {
+  const grade = Number(value);
+  // Пустую строку проверяем отдельно: Number('') === 0
+  if (!value || !(grade >= 0 && grade <= 100)) {
+    $q.notify({ type: 'negative', message: 'Введите число от 0 до 100' });
+    return;
+  }
+
+  if (!(await store.updateStudent(id, { grade }))) {
+    notifyError();
+    return;
+  }
+
+  $q.notify({ type: 'positive', message: 'Оценка обновлена' });
 }
 
 function confirmDelete(student: Student) {
@@ -194,11 +210,7 @@ function confirmDelete(student: Student) {
     cancel: 'Отмена',
     ok: { label: 'Удалить', color: 'negative' },
     persistent: true,
-  }).onOk(() => {
-    store.removeStudent(student.id);
-    selected.value = selected.value.filter(({ id }) => id !== student.id);
-    $q.notify({ type: 'info', message: 'Студент удалён' });
-  });
+  }).onOk(() => void removeByIds([student.id], 'Студент удалён'));
 }
 
 function confirmDeleteSelected() {
@@ -209,10 +221,19 @@ function confirmDeleteSelected() {
     cancel: 'Отмена',
     ok: { label: 'Удалить', color: 'negative' },
     persistent: true,
-  }).onOk(() => {
-    store.removeStudents(ids);
-    selected.value = [];
-    $q.notify({ type: 'info', message: `Удалено: ${ids.length}` });
-  });
+  }).onOk(() => void removeByIds(ids, `Удалено: ${ids.length}`));
+}
+
+async function removeByIds(ids: number[], message: string) {
+  const ok = await store.removeStudents(ids);
+  // И при ошибке тоже: часть записей могла успеть удалиться
+  selected.value = selected.value.filter(({ id }) => students.value.some((s) => s.id === id));
+
+  if (!ok) {
+    notifyError();
+    return;
+  }
+
+  $q.notify({ type: 'info', message });
 }
 </script>

@@ -77,8 +77,11 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
+import { onMounted, ref } from 'vue';
 import EssentialLink, { type EssentialLinkProps } from '@/components/EssentialLink.vue';
+import { useStudentsStore } from '@/stores/students';
+
+const store = useStudentsStore();
 
 const linksList: EssentialLinkProps[] = [
   {
@@ -130,4 +133,6 @@ const leftDrawerOpen = ref(false);
 function toggleLeftDrawer() {
   leftDrawerOpen.value = !leftDrawerOpen.value;
 }
+
+onMounted(() => store.loadStudents());
 </script>

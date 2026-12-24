@@ -58,7 +58,7 @@
       </q-card-actions>
     </q-card>
 
-    <q-banner v-else class="bg-negative text-white" rounded role="alert">
+    <q-banner v-else-if="isMissing" class="bg-negative text-white" rounded role="alert">
       <template #avatar>
         <q-icon name="error" />
       </template>
@@ -83,12 +83,13 @@ const props = defineProps<{
 
 const router = useRouter();
 const store = useStudentsStore();
-const { students } = storeToRefs(store);
+const { students, loading, loaded } = storeToRefs(store);
 
 const index = computed(() => students.value.findIndex(({ id }) => String(id) === props.id));
 const student = computed(() => students.value[index.value]);
 const previous = computed(() => students.value[index.value - 1]);
 const next = computed(() => students.value[index.value + 1]);
+const isMissing = computed(() => loaded.value && !loading.value && !student.value);
 const isPassed = computed(() => !!student.value && student.value.grade >= PASS_GRADE);
 
 function openStudent(target?: Student) {
@@ -103,9 +104,9 @@ function goBack() {
 
 // watch, а не onMounted: при смене :id компонент не пересоздаётся
 watch(
-  () => props.id,
-  (_id, _oldId, onCleanup) => {
-    if (student.value) return;
+  [() => props.id, isMissing],
+  (_value, _oldValue, onCleanup) => {
+    if (!isMissing.value) return;
 
     const timer = setTimeout(goBack, REDIRECT_DELAY_MS);
     onCleanup(() => clearTimeout(timer));
