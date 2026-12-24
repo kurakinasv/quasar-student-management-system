@@ -49,6 +49,16 @@
             :disable="saving"
             aria-label="Статус обучения"
           />
+          <DateField
+            v-if="form.status === 'leave'"
+            v-model="form.leaveEndDate"
+            label="Дата окончания отпуска"
+            :disable="saving"
+            :rules="[
+              (val) => !!val || 'Укажите дату окончания отпуска',
+              (val) => val > form.enrollmentDate || 'Должна быть позже даты поступления',
+            ]"
+          />
           <q-input
             v-if="form.status === 'expelled'"
             v-model="form.expelledReason"
@@ -101,6 +111,7 @@ function getFormValues(student: Student | null) {
     grade: student?.grade ?? null,
     enrollmentDate: student?.enrollmentDate ?? '',
     status: student?.status ?? 'active',
+    leaveEndDate: student?.leaveEndDate ?? '',
     expelledReason: student?.expelledReason ?? '',
   };
 }
@@ -119,6 +130,7 @@ function onSubmit() {
     grade: form.grade ?? 0,
     enrollmentDate: form.enrollmentDate,
     status: form.status,
+    leaveEndDate: form.status === 'leave' ? form.leaveEndDate : '',
     expelledReason: form.status === 'expelled' ? form.expelledReason.trim() : '',
   });
 }

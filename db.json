@@ -8,7 +8,8 @@
       "addedAt": "2026-09-01",
       "enrollmentDate": "2025-09-01",
       "status": "active",
-      "expelledReason": ""
+      "expelledReason": "",
+      "leaveEndDate": ""
     },
     {
       "id": 2,
@@ -18,7 +19,8 @@
       "addedAt": "2026-09-03",
       "enrollmentDate": "2025-09-01",
       "status": "active",
-      "expelledReason": ""
+      "expelledReason": "",
+      "leaveEndDate": ""
     },
     {
       "id": 3,
@@ -28,7 +30,8 @@
       "addedAt": "2026-09-15",
       "enrollmentDate": "2025-09-01",
       "status": "active",
-      "expelledReason": ""
+      "expelledReason": "",
+      "leaveEndDate": ""
     },
     {
       "id": 4,
@@ -38,7 +41,8 @@
       "addedAt": "2026-10-07",
       "enrollmentDate": "2025-09-01",
       "status": "active",
-      "expelledReason": ""
+      "expelledReason": "",
+      "leaveEndDate": ""
     },
     {
       "id": 5,
@@ -48,7 +52,8 @@
       "addedAt": "2026-10-21",
       "enrollmentDate": "2025-09-01",
       "status": "leave",
-      "expelledReason": ""
+      "expelledReason": "",
+      "leaveEndDate": "2027-02-01"
     },
     {
       "id": 6,
@@ -58,7 +63,8 @@
       "addedAt": "2026-11-12",
       "enrollmentDate": "2025-09-01",
       "status": "active",
-      "expelledReason": ""
+      "expelledReason": "",
+      "leaveEndDate": ""
     }
   ],
   "users": [

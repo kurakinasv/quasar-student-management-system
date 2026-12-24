@@ -8,6 +8,8 @@ export interface Student {
   /** ГГГГ-ММ-ДД */
   enrollmentDate: string;
   status: StudentStatus;
+  /** ГГГГ-ММ-ДД, пустая строка вне академического отпуска */
+  leaveEndDate: string;
   /** Пустая строка, если студент не отчислен */
   expelledReason: string;
   /** ГГГГ-ММ-ДД */

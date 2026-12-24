@@ -26,6 +26,9 @@
           Статус обучения:
           <q-badge v-bind="STUDENT_STATUSES[student.status]" />
         </div>
+        <div v-if="student.status === 'leave'">
+          Окончание отпуска: {{ formatDay(student.leaveEndDate) }}
+        </div>
         <div v-if="student.status === 'expelled'" class="text-negative">
           Причина отчисления: {{ student.expelledReason }}
         </div>
