@@ -4,6 +4,7 @@
       class="q-mb-md"
       name="Светлана Куракина"
       specialty="Frontend-разработчик"
+      email="info@example.com"
       :skills="['Vue', 'TypeScript', 'Quasar']"
     />
 

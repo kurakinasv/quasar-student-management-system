@@ -27,7 +27,7 @@
         :label="subscribed ? 'Вы подписаны' : 'Подписаться'"
         @click="subscribed = !subscribed"
       />
-      <q-btn flat no-caps color="primary" icon="chat" label="Написать" />
+      <q-btn flat no-caps color="primary" icon="chat" label="Написать" :href="`mailto:${email}`" />
     </q-card-actions>
   </q-card>
 </template>
@@ -38,6 +38,7 @@ import { ref } from 'vue';
 defineProps<{
   name: string;
   specialty: string;
+  email: string;
   skills: string[];
 }>();
 

@@ -10,6 +10,7 @@
       :rows-per-page-options="[5, 10, 20]"
       no-data-label="Книг нет"
       no-results-label="Ничего не найдено"
+      :grid="$q.screen.xs"
       flat
       bordered
     >
@@ -40,6 +41,28 @@
             @click="confirmDelete(cell.row)"
           />
         </q-td>
+      </template>
+
+      <template #item="cell">
+        <div class="col-12 q-pa-xs">
+          <q-card flat bordered>
+            <q-card-section class="q-pb-none">
+              <div class="text-subtitle1">{{ cell.row.title }}</div>
+              <div>{{ cell.row.genre }}, {{ cell.row.pages }} стр.</div>
+            </q-card-section>
+            <q-card-actions align="between">
+              <q-checkbox v-model="cell.row.read" label="Прочитана" />
+              <q-btn
+                flat
+                round
+                color="negative"
+                icon="delete"
+                aria-label="Удалить"
+                @click="confirmDelete(cell.row)"
+              />
+            </q-card-actions>
+          </q-card>
+        </div>
       </template>
     </q-table>
 

@@ -11,6 +11,10 @@ body.body--dark {
     color: #ff8a80 !important;
   }
 
+  .text-grey-7 {
+    color: #9e9e9e !important;
+  }
+
   // Эти элементы Quasar красит напрямую, без классов text-*
   .q-item.q-router-link--active,
   .q-field__control,
