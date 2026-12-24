@@ -54,7 +54,7 @@
             color="primary"
             label="Подробнее"
             no-caps
-            :to="`/students/${cell.row.id}`"
+            :to="{ name: 'student', params: { id: cell.row.id } }"
           />
           <q-btn
             flat
@@ -93,15 +93,17 @@
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
-import { date, useQuasar, type QTableColumn } from 'quasar';
+import { storeToRefs } from 'pinia';
+import { useQuasar, type QTableColumn } from 'quasar';
 import StudentDialog from '@/components/StudentDialog.vue';
-import { useStudents } from '@/composables/useStudents';
 import { PASS_GRADE } from '@/constants';
+import { useStudentsStore } from '@/stores/students';
 import type { Student, StudentFormData } from '@/types/student';
 
 const $q = useQuasar();
 
-const students = useStudents();
+const store = useStudentsStore();
+const { students, average } = storeToRefs(store);
 
 const columns: QTableColumn<Student>[] = [
   { name: 'name', label: 'Имя', field: 'name', align: 'left', sortable: true },
@@ -137,12 +139,6 @@ watch(search, () => {
   pagination.value.page = 1;
 });
 
-const average = computed(() => {
-  if (!students.value.length) return 0;
-  const sum = students.value.reduce((acc, student) => acc + student.grade, 0);
-  return Math.round(sum / students.value.length);
-});
-
 const dialogOpen = ref(false);
 // null — окно открыто для добавления
 const editing = ref<Student | null>(null);
@@ -159,14 +155,15 @@ function openEdit(student: Student) {
 
 function onSave(data: StudentFormData) {
   if (editing.value) {
-    Object.assign(editing.value, data);
+    if (!store.updateStudent(editing.value.id, data)) {
+      $q.notify({ type: 'negative', message: 'Студент не найден' });
+      return;
+    }
     $q.notify({ type: 'positive', message: 'Данные сохранены' });
     return;
   }
 
-  const nextId = Math.max(0, ...students.value.map((student) => student.id)) + 1;
-  const addedAt = date.formatDate(Date.now(), 'YYYY-MM-DD');
-  students.value.push({ id: nextId, ...data, addedAt });
+  store.addStudent(data);
   $q.notify({ type: 'positive', message: `Студент ${data.name} добавлен` });
 }
 
@@ -185,7 +182,7 @@ function openGradePrompt(student: Student) {
       return;
     }
 
-    student.grade = grade;
+    store.updateStudent(student.id, { grade });
     $q.notify({ type: 'positive', message: 'Оценка обновлена' });
   });
 }
@@ -198,7 +195,8 @@ function confirmDelete(student: Student) {
     ok: { label: 'Удалить', color: 'negative' },
     persistent: true,
   }).onOk(() => {
-    removeByIds([student.id]);
+    store.removeStudent(student.id);
+    selected.value = selected.value.filter(({ id }) => id !== student.id);
     $q.notify({ type: 'info', message: 'Студент удалён' });
   });
 }
@@ -212,13 +210,9 @@ function confirmDeleteSelected() {
     ok: { label: 'Удалить', color: 'negative' },
     persistent: true,
   }).onOk(() => {
-    removeByIds(ids);
+    store.removeStudents(ids);
+    selected.value = [];
     $q.notify({ type: 'info', message: `Удалено: ${ids.length}` });
   });
-}
-
-function removeByIds(ids: number[]) {
-  students.value = students.value.filter((student) => !ids.includes(student.id));
-  selected.value = selected.value.filter((student) => !ids.includes(student.id));
 }
 </script>

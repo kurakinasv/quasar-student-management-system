@@ -61,9 +61,10 @@
 
 <script setup lang="ts">
 import { computed, watch } from 'vue';
+import { storeToRefs } from 'pinia';
 import { useRouter } from 'vue-router';
-import { useStudents } from '@/composables/useStudents';
 import { PASS_GRADE } from '@/constants';
+import { useStudentsStore } from '@/stores/students';
 import type { Student } from '@/types/student';
 
 const REDIRECT_DELAY_MS = 3000;
@@ -73,7 +74,7 @@ const props = defineProps<{
 }>();
 
 const router = useRouter();
-const students = useStudents();
+const { students } = storeToRefs(useStudentsStore());
 
 const index = computed(() => students.value.findIndex(({ id }) => String(id) === props.id));
 const student = computed(() => students.value[index.value]);
@@ -83,12 +84,12 @@ const isPassed = computed(() => !!student.value && student.value.grade >= PASS_G
 
 function openStudent(target?: Student) {
   if (target) {
-    void router.push(`/students/${target.id}`);
+    void router.push({ name: 'student', params: { id: target.id } });
   }
 }
 
 function goBack() {
-  void router.push('/students');
+  void router.push({ name: 'students' });
 }
 
 // watch, а не onMounted: при смене :id компонент не пересоздаётся
