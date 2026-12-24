@@ -25,7 +25,20 @@
       <q-btn color="primary" icon="add" label="Добавить" :disable="locked" @click="openAdd" />
     </div>
 
+    <template v-if="$q.screen.xs">
+      <q-linear-progress v-if="loading" indeterminate />
+      <StudentList
+        :students="filteredStudents"
+        :locked="locked"
+        :no-data-label="noDataLabel"
+        @grade="openGradePrompt"
+        @edit="openEdit"
+        @delete="confirmDelete"
+      />
+    </template>
+
     <q-table
+      v-else
       v-model:pagination="pagination"
       v-model:selected="selected"
       title="Список студентов"
@@ -102,6 +115,7 @@ import { useQuasar, type QTableColumn } from 'quasar';
 import GradeBadge from '@/components/GradeBadge.vue';
 import StudentActions from '@/components/StudentActions.vue';
 import StudentDialog from '@/components/StudentDialog.vue';
+import StudentList from '@/components/StudentList.vue';
 import { PASS_GRADE, STUDENT_STATUSES } from '@/constants';
 import { useStudentsStore } from '@/stores/students';
 import type { Student, StudentFormData, StudentStatus } from '@/types/student';
