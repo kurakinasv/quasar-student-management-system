@@ -30,9 +30,10 @@
             class="full-width"
             type="submit"
             color="primary"
-            label="Войти"
+            :label="auth.lockSeconds ? `Войти (${auth.lockSeconds} с)` : 'Войти'"
             no-caps
             :loading="loading"
+            :disable="auth.lockSeconds > 0"
           />
         </q-card-actions>
       </q-form>
@@ -56,7 +57,7 @@ const errorText = ref('');
 const loading = ref(false);
 
 async function onSubmit() {
-  if (loading.value) return;
+  if (loading.value || auth.lockSeconds) return;
 
   errorText.value = '';
   loading.value = true;
@@ -65,7 +66,9 @@ async function onSubmit() {
       const { redirect } = route.query;
       await router.push(typeof redirect === 'string' ? redirect : '/students');
     } else {
-      errorText.value = 'Неверный логин или пароль';
+      errorText.value = auth.lockSeconds
+        ? 'Три неудачные попытки подряд. Вход временно заблокирован'
+        : 'Неверный логин или пароль';
     }
   } catch (e) {
     errorText.value = errorMessage(e);
