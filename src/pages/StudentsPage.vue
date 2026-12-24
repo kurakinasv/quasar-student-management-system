@@ -101,7 +101,7 @@
       </template>
     </q-table>
 
-    <StudentDialog v-model="dialogOpen" :student="editing" @save="onSave" />
+    <StudentDialog v-model="dialogOpen" :student="editing" :saving="saving" @save="onSave" />
   </q-page>
 </template>
 
@@ -117,7 +117,7 @@ import type { Student, StudentFormData } from '@/types/student';
 const $q = useQuasar();
 
 const store = useStudentsStore();
-const { students, average, loading, busy, loaded, error } = storeToRefs(store);
+const { students, average, loading, saving, busy, loaded, error } = storeToRefs(store);
 
 const locked = computed(() => busy.value || !loaded.value);
 
@@ -191,6 +191,7 @@ async function onSave(data: StudentFormData) {
     return;
   }
 
+  dialogOpen.value = false;
   $q.notify({
     type: 'positive',
     message: student ? 'Данные сохранены' : `Студент ${data.name} добавлен`,
